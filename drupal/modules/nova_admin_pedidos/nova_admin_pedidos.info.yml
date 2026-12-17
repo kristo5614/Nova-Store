@@ -1,0 +1,8 @@
+name: 'Nova Admin Pedidos'
+type: module
+description: 'Pantalla del administrador para ver todos los pedidos, filtrarlos por estado y marcarlos como enviados.'
+package: 'Nova Store'
+core_version_requirement: ^10.3 || ^11
+dependencies:
+  - commerce:commerce_order
+  - nova_cuenta

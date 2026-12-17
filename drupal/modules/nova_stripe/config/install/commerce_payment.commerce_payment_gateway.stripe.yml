@@ -1,0 +1,20 @@
+langcode: es
+status: true
+dependencies:
+  module:
+    - nova_stripe
+id: stripe
+label: 'Stripe'
+weight: -10
+plugin: nova_stripe
+configuration:
+  display_label: 'Tarjeta de crédito o débito'
+  mode: test
+  payment_method_types:
+    - credit_card
+  collect_billing_information: false
+  publishable_key: ''
+  secret_key: ''
+  webhook_secret: ''
+conditions: {  }
+conditionOperator: AND

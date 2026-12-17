@@ -1,0 +1,9 @@
+name: 'Nova Cuenta'
+type: module
+description: 'Cuentas de clientes: registro, inicio de sesión y página "Mis pedidos" con el estado de cada pedido.'
+package: 'Nova Store'
+core_version_requirement: ^10.3 || ^11
+dependencies:
+  - drupal:user
+  - commerce:commerce_order
+  - commerce:commerce_checkout

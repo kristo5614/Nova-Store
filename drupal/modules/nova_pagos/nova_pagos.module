@@ -1,0 +1,38 @@
+<?php
+
+/**
+ * @file
+ * Nova Pagos: pasarela Mercado Pago (modo prueba) para Drupal Commerce.
+ */
+
+/**
+ * Implements hook_theme().
+ */
+function nova_pagos_theme() {
+  return [
+    'nova_pagos_checkout' => [
+      'variables' => [
+        'orden' => NULL,
+        'items' => [],
+        'total' => '',
+        'accion' => '',
+        'token' => '',
+        'cancelar' => '',
+        'error' => '',
+        'modo' => 'test',
+        'clave_publica' => '',
+        'correo' => '',
+      ],
+    ],
+  ];
+}
+
+/**
+ * Implements hook_preprocess_page_title(): oculta el título en la pasarela.
+ */
+function nova_pagos_preprocess_page_title(&$variables) {
+  $ruta = \Drupal::routeMatch()->getRouteName();
+  if ($ruta === 'nova_pagos.checkout') {
+    $variables['title'] = '';
+  }
+}

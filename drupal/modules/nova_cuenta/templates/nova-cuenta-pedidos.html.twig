@@ -1,0 +1,42 @@
+<div class="nc">
+  <header class="nc-cabecera">
+    <div>
+      <span class="nc-eyebrow">Mi cuenta</span>
+      <h1 class="nc-h1">Hola, {{ nombre }}</h1>
+      <p class="nc-sub">Aquí puedes ver tus pedidos y en qué estado está cada uno.</p>
+    </div>
+    <a class="nc-btn nc-btn--claro" href="{{ cuenta }}">Editar mis datos</a>
+  </header>
+
+  {% if pedidos %}
+    <ul class="nc-lista">
+      {% for p in pedidos %}
+        <li class="nc-pedido">
+          <div class="nc-pedido__fotos">
+            {% for item in p.items|slice(0, 3) %}
+              {% if item.foto %}<img src="{{ item.foto }}" alt="">{% else %}<span class="nc-ph"></span>{% endif %}
+            {% endfor %}
+          </div>
+          <div class="nc-pedido__info">
+            <div class="nc-pedido__top">
+              <strong>Pedido #{{ p.numero }}</strong>
+              <span class="nc-estado nc-estado--{{ p.estado.clase }}">{{ p.estado.etiqueta }}</span>
+            </div>
+            <span class="nc-muted">{{ p.fecha }} · {{ p.resumen }}</span>
+          </div>
+          <div class="nc-pedido__total">{{ p.total }}</div>
+          <div class="nc-pedido__acciones">
+            {% if p.pagar %}<a class="nc-btn" href="{{ p.pagar }}">Completar pago</a>{% endif %}
+            <a class="nc-btn nc-btn--claro" href="{{ p.url }}">Ver detalle</a>
+          </div>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <div class="nc-vacio">
+      <h2>Aún no tienes pedidos</h2>
+      <p>Cuando compres, aquí verás el estado de cada pedido.</p>
+      <a class="nc-btn" href="{{ catalogo }}">Ir al catálogo</a>
+    </div>
+  {% endif %}
+</div>

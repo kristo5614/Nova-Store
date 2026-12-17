@@ -1,0 +1,9 @@
+services:
+  nova_stock.manager:
+    class: Drupal\nova_stock\StockManager
+    arguments: ['@entity_type.manager', '@logger.factory']
+  nova_stock.subscriber:
+    class: Drupal\nova_stock\EventSubscriber\StockSubscriber
+    arguments: ['@nova_stock.manager']
+    tags:
+      - { name: event_subscriber }

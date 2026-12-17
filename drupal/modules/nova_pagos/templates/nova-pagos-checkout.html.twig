@@ -1,0 +1,156 @@
+{#
+/**
+ * @file
+ * Página de pago Mercado Pago (modo prueba) de Nova Store.
+ */
+#}
+<div class="mp-pagina" data-modo="{{ modo }}">
+  <div class="mp-top">
+    <div class="mp-marca">
+      <span class="mp-marca__logo" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5Zm-3 8V7a3 3 0 0 1 6 0v3H9Z"/></svg></span>
+      <span class="mp-marca__texto">Pago seguro con <strong>Mercado Pago</strong></span>
+    </div>
+    {% if modo == 'test' %}<span class="mp-badge">Modo prueba · no se realizan cobros</span>{% endif %}
+  </div>
+
+  <div class="mp-grid">
+    <section class="mp-card" aria-labelledby="mp-titulo">
+      <h1 id="mp-titulo" class="mp-h1">¿Cómo quieres pagar?</h1>
+      <p class="mp-sub">Pedido #{{ orden }}{% if correo %} · {{ correo }}{% endif %}</p>
+
+      {% if error %}
+        <div class="mp-alerta" role="alert">{{ error }}</div>
+      {% endif %}
+
+      <div class="mp-tabs" role="tablist">
+        <button type="button" class="mp-tab is-activo" role="tab" aria-selected="true" data-metodo="tarjeta">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M2.5 9.5h19" stroke="currentColor" stroke-width="1.7"/></svg>
+          Tarjeta de crédito o débito
+        </button>
+        <button type="button" class="mp-tab" role="tab" aria-selected="false" data-metodo="yape">
+          <span class="mp-yape-dot" aria-hidden="true">Y</span>
+          Yape
+        </button>
+      </div>
+
+      <form class="mp-form" method="post" action="{{ accion }}" novalidate autocomplete="off">
+        <input type="hidden" name="t" value="{{ token }}">
+        <input type="hidden" name="metodo" value="tarjeta">
+
+        <div class="mp-panel" data-panel="tarjeta">
+          <div class="mp-tarjeta-preview" aria-hidden="true">
+            <div class="mp-tp__chip"></div>
+            <div class="mp-tp__marca" data-tp="marca"></div>
+            <div class="mp-tp__numero" data-tp="numero">•••• •••• •••• ••••</div>
+            <div class="mp-tp__pie">
+              <div><small>Titular</small><span data-tp="titular">NOMBRE APELLIDO</span></div>
+              <div><small>Vence</small><span data-tp="venc">MM/AA</span></div>
+            </div>
+          </div>
+
+          <label class="mp-campo">
+            <span>Número de tarjeta</span>
+            <input name="numero" inputmode="numeric" maxlength="23" placeholder="1234 1234 1234 1234" data-req>
+          </label>
+          <label class="mp-campo">
+            <span>Nombre del titular (como figura en la tarjeta)</span>
+            <input name="titular" maxlength="40" placeholder="Ej.: APRO" data-req>
+          </label>
+          <div class="mp-fila">
+            <label class="mp-campo">
+              <span>Vencimiento</span>
+              <input name="vencimiento" inputmode="numeric" maxlength="5" placeholder="MM/AA" data-req>
+            </label>
+            <label class="mp-campo">
+              <span>Código de seguridad</span>
+              <input name="cvv" inputmode="numeric" maxlength="4" placeholder="123" data-req>
+            </label>
+          </div>
+          <div class="mp-fila">
+            <label class="mp-campo">
+              <span>Documento</span>
+              <select name="doc_tipo"><option>DNI</option><option>CE</option><option>RUC</option></select>
+            </label>
+            <label class="mp-campo">
+              <span>Número de documento</span>
+              <input name="doc" inputmode="numeric" maxlength="12" placeholder="12345678">
+            </label>
+          </div>
+          <label class="mp-campo">
+            <span>Cuotas</span>
+            <select name="cuotas">
+              <option value="1">1 cuota de {{ total }} (sin interés)</option>
+              <option value="3">3 cuotas</option>
+              <option value="6">6 cuotas</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="mp-panel" data-panel="yape" hidden>
+          <div class="mp-yape-info">
+            <span class="mp-yape-dot mp-yape-dot--lg" aria-hidden="true">Y</span>
+            <p>Abre tu app Yape, ve a <strong>Código de aprobación</strong> y escribe aquí los 6 dígitos junto con tu número de celular.</p>
+          </div>
+          <label class="mp-campo">
+            <span>Celular vinculado a Yape</span>
+            <input name="celular" inputmode="numeric" maxlength="11" placeholder="987 654 321" data-req-yape>
+          </label>
+          <label class="mp-campo">
+            <span>Código de aprobación</span>
+            <input name="codigo" class="mp-otp" inputmode="numeric" maxlength="6" placeholder="••••••" data-req-yape>
+          </label>
+        </div>
+
+        <button type="submit" class="mp-pagar">
+          <span class="mp-pagar__texto">Pagar {{ total }}</span>
+          <span class="mp-spinner" aria-hidden="true"></span>
+        </button>
+        <p class="mp-seguro">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2 4 5v6c0 5 3.4 9.7 8 11 4.6-1.3 8-6 8-11V5l-8-3Zm-1 14-4-4 1.4-1.4L11 13.2l5.6-5.6L18 9l-7 7Z"/></svg>
+          Pago protegido. Tus datos viajan cifrados y Nova Store no guarda los datos de tu tarjeta.
+        </p>
+        <a class="mp-cancelar" href="{{ cancelar }}">← Volver a la tienda</a>
+      </form>
+
+      {% if modo == 'test' %}
+      <details class="mp-ayuda">
+        <summary>Datos de prueba para la demostración</summary>
+        <table>
+          <tr><th>Mastercard</th><td><code>5031 7557 3453 0604</code></td></tr>
+          <tr><th>Visa</th><td><code>4009 1753 3280 6176</code></td></tr>
+          <tr><th>Amex</th><td><code>3711 803032 57522</code></td></tr>
+          <tr><th>Vence / CVV</th><td><code>11/30</code> · <code>123</code> (Amex <code>1234</code>)</td></tr>
+          <tr><th>Titular</th><td><code>APRO</code> = aprobado · <code>OTHE</code> = rechazado</td></tr>
+          <tr><th>Yape</th><td>Celular <code>987654321</code> · código <code>123456</code> (<code>000000</code> = rechazado)</td></tr>
+        </table>
+        <button type="button" class="mp-autollenar">Autocompletar tarjeta de prueba</button>
+      </details>
+      {% endif %}
+    </section>
+
+    <aside class="mp-resumen" aria-label="Resumen de compra">
+      <div class="mp-resumen__tienda">
+        <span class="mp-resumen__logo">N</span>
+        <div><strong>Nova Store</strong><small>Pedido #{{ orden }}</small></div>
+      </div>
+      <ul class="mp-items">
+        {% for item in items %}
+          <li>
+            {% if item.foto %}<img src="{{ item.foto }}" alt="">{% else %}<span class="mp-items__ph"></span>{% endif %}
+            <div><span>{{ item.titulo }}</span><small>Cantidad: {{ item.cantidad }}</small></div>
+            <strong>{{ item.total }}</strong>
+          </li>
+        {% endfor %}
+      </ul>
+      <div class="mp-total"><span>Total a pagar</span><strong>{{ total }}</strong></div>
+    </aside>
+  </div>
+
+  <div class="mp-procesando" hidden>
+    <div class="mp-procesando__caja">
+      <span class="mp-spinner mp-spinner--lg"></span>
+      <strong>Procesando tu pago…</strong>
+      <small>No cierres ni actualices esta ventana.</small>
+    </div>
+  </div>
+</div>

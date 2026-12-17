@@ -1,0 +1,5 @@
+cuenta:
+  version: 1.0
+  css:
+    theme:
+      css/cuenta.css: { weight: 110 }

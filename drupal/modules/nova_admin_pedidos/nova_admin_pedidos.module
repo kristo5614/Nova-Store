@@ -1,0 +1,23 @@
+<?php
+
+/**
+ * @file
+ * Nova Admin Pedidos: listado y detalle de pedidos para el administrador.
+ */
+
+/**
+ * Implements hook_theme().
+ */
+function nova_admin_pedidos_theme() {
+  return [
+    'nova_admin_pedidos' => [
+      'variables' => ['filtro' => [], 'resumen' => [], 'filas' => [], 'pager' => []],
+    ],
+    'nova_admin_pedido' => [
+      'variables' => [
+        'numero' => '', 'fecha' => '', 'estado' => [], 'cliente' => [], 'items' => [],
+        'subtotal' => '', 'total' => '', 'pagos' => [], 'acciones' => [], 'volver' => '', 'commerce' => '',
+      ],
+    ],
+  ];
+}

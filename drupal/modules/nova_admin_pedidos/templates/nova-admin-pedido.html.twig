@@ -1,0 +1,52 @@
+<div class="nap">
+  <a class="nap-volver" href="{{ volver }}">← Todos los pedidos</a>
+  <div class="nap-cabecera">
+    <div><span class="nap-muted">{{ fecha }}</span></div>
+    <span class="nap-estado nap-estado--{{ estado.clase }} nap-estado--grande">{{ estado.etiqueta }}</span>
+  </div>
+  <div class="nap-grid">
+    <section class="nap-card">
+      <h2>Productos</h2>
+      <table class="nap-tabla nap-tabla--items">
+        <thead><tr><th></th><th>Producto</th><th class="nap-num">Cant.</th><th class="nap-num">Precio</th><th class="nap-num">Total</th></tr></thead>
+        <tbody>
+          {% for item in items %}
+            <tr>
+              <td class="nap-foto">{% if item.foto %}<img src="{{ item.foto }}" alt="">{% endif %}</td>
+              <td>{{ item.titulo }}</td>
+              <td class="nap-num">{{ item.cantidad }}</td>
+              <td class="nap-num">{{ item.unitario }}</td>
+              <td class="nap-num"><strong>{{ item.total }}</strong></td>
+            </tr>
+          {% endfor %}
+        </tbody>
+        <tfoot>
+          <tr><td colspan="4" class="nap-num">Subtotal</td><td class="nap-num">{{ subtotal }}</td></tr>
+          <tr><td colspan="4" class="nap-num"><strong>Total</strong></td><td class="nap-num nap-total">{{ total }}</td></tr>
+        </tfoot>
+      </table>
+
+      <h2>Pagos</h2>
+      {% if pagos %}
+        <table class="nap-tabla">
+          <thead><tr><th>Método</th><th>Estado</th><th>Fecha</th><th>Referencia</th><th class="nap-num">Monto</th></tr></thead>
+          <tbody>
+            {% for p in pagos %}
+              <tr><td>{{ p.metodo }}</td><td>{{ p.estado }}</td><td>{{ p.fecha }}</td><td><code>{{ p.referencia }}</code></td><td class="nap-num">{{ p.monto }}</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      {% else %}
+        <p class="nap-muted">Sin pagos registrados.</p>
+      {% endif %}
+    </section>
+    <aside class="nap-card nap-card--suave">
+      <h2>Cliente</h2>
+      <p><strong>{{ cliente.nombre }}</strong><br>{{ cliente.correo }}</p>
+      {% if cliente.ip %}<p class="nap-muted">IP: {{ cliente.ip }}</p>{% endif %}
+      <h2>Acciones</h2>
+      {{ acciones }}
+      <p><a href="{{ commerce }}">Abrir en Commerce →</a></p>
+    </aside>
+  </div>
+</div>

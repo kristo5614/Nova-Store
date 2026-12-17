@@ -1,0 +1,5 @@
+stock:
+  version: 1.0
+  css:
+    theme:
+      css/stock.css: { weight: 110 }

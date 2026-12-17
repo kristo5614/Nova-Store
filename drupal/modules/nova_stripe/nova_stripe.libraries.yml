@@ -1,0 +1,18 @@
+stripe_js:
+  remote: https://stripe.com/docs/js
+  version: 3
+  license: { name: Stripe, url: 'https://stripe.com/legal', gpl-compatible: false }
+  js:
+    https://js.stripe.com/v3/: { type: external, minified: true, attributes: { defer: false } }
+pagar:
+  version: 1.0
+  css:
+    theme:
+      css/stripe.css: { weight: 110 }
+  js:
+    js/stripe.js: {}
+  dependencies:
+    - core/drupal
+    - core/drupalSettings
+    - core/once
+    - nova_stripe/stripe_js

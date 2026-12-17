@@ -1,0 +1,45 @@
+<div class="nc">
+  <a class="nc-volver" href="{{ volver }}">← Mis pedidos</a>
+  <header class="nc-cabecera">
+    <div>
+      <span class="nc-eyebrow">{{ fecha }}</span>
+      <h1 class="nc-h1">Pedido #{{ numero }}</h1>
+    </div>
+    <span class="nc-estado nc-estado--{{ estado.clase }} nc-estado--grande">{{ estado.etiqueta }}</span>
+  </header>
+
+  {% if estado.id == 'canceled' %}
+    <div class="nc-aviso">Este pedido fue cancelado. Si tienes dudas, escríbenos por WhatsApp.</div>
+  {% else %}
+    <ol class="nc-linea">
+      {% for paso in linea %}
+        <li class="{{ paso.hecho ? 'is-hecho' }} {{ paso.actual ? 'is-actual' }}"><span class="nc-linea__punto"></span>{{ paso.texto }}</li>
+      {% endfor %}
+    </ol>
+  {% endif %}
+
+  <div class="nc-grid">
+    <section class="nc-card">
+      <h2 class="nc-h2">Productos</h2>
+      <ul class="nc-items">
+        {% for item in items %}
+          <li>
+            {% if item.foto %}<img src="{{ item.foto }}" alt="">{% else %}<span class="nc-ph"></span>{% endif %}
+            <div><span>{{ item.titulo }}</span><small>{{ item.cantidad }} × {{ item.unitario }}</small></div>
+            <strong>{{ item.total }}</strong>
+          </li>
+        {% endfor %}
+      </ul>
+      <div class="nc-totales">
+        <div><span>Subtotal</span><span>{{ subtotal }}</span></div>
+        <div class="nc-totales__total"><span>Total</span><strong>{{ total }}</strong></div>
+      </div>
+    </section>
+    <aside class="nc-card nc-card--suave">
+      <h2 class="nc-h2">Datos del pedido</h2>
+      <p><span class="nc-muted">Correo de contacto</span><br>{{ correo }}</p>
+      <p><span class="nc-muted">Estado</span><br>{{ estado.etiqueta }}</p>
+      {% if pagar %}<a class="nc-btn nc-btn--full" href="{{ pagar }}">Completar pago</a>{% endif %}
+    </aside>
+  </div>
+</div>

@@ -1,0 +1,6 @@
+services:
+  nova_cuenta.login_redirect:
+    class: Drupal\nova_cuenta\EventSubscriber\LoginRedirect
+    arguments: ['@current_user', '@current_route_match']
+    tags:
+      - { name: event_subscriber }

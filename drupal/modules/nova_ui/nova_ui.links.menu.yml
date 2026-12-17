@@ -1,0 +1,5 @@
+nova_ui.settings:
+  title: 'Nova Store: WhatsApp y diseño'
+  description: 'Número de WhatsApp, mensaje predeterminado y barra de anuncio.'
+  route_name: nova_ui.settings
+  parent: system.admin_config_system

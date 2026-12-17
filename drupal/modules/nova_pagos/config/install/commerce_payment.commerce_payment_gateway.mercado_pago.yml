@@ -1,0 +1,19 @@
+langcode: es
+status: true
+dependencies:
+  module:
+    - nova_pagos
+id: mercado_pago
+label: 'Mercado Pago'
+weight: 0
+plugin: nova_mercadopago
+configuration:
+  display_label: 'Mercado Pago · Tarjeta o Yape'
+  mode: test
+  payment_method_types:
+    - credit_card
+  collect_billing_information: false
+  public_key: 'TEST-00000000-0000-0000-0000-000000000000'
+  access_token: ''
+conditions: {  }
+conditionOperator: AND

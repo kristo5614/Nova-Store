@@ -1,0 +1,35 @@
+<?php
+
+/**
+ * @file
+ * Nova Stripe: pasarela Stripe real (PaymentIntents) para Drupal Commerce.
+ */
+
+/**
+ * Implements hook_theme().
+ */
+function nova_stripe_theme() {
+  return [
+    'nova_stripe_pagar' => [
+      'variables' => [
+        'orden' => NULL,
+        'items' => [],
+        'total' => '',
+        'cancelar' => '',
+        'error' => '',
+        'modo' => 'test',
+        'correo' => '',
+        'listo' => FALSE,
+      ],
+    ],
+  ];
+}
+
+/**
+ * Implements hook_preprocess_page_title(): oculta el título en la pasarela.
+ */
+function nova_stripe_preprocess_page_title(&$variables) {
+  if (\Drupal::routeMatch()->getRouteName() === 'nova_stripe.pagar') {
+    $variables['title'] = '';
+  }
+}

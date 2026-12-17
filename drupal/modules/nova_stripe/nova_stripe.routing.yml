@@ -1,0 +1,12 @@
+nova_stripe.pagar:
+  path: '/stripe/pagar/{commerce_order}'
+  defaults:
+    _controller: '\Drupal\nova_stripe\Controller\StripeController::pagina'
+    _title: 'Pago seguro con Stripe'
+  requirements:
+    _custom_access: '\Drupal\nova_stripe\Controller\StripeController::acceso'
+  options:
+    no_cache: TRUE
+    parameters:
+      commerce_order:
+        type: entity:commerce_order

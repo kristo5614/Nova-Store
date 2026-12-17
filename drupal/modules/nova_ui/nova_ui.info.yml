@@ -1,0 +1,6 @@
+name: 'Nova UI'
+type: module
+description: 'Diseño global de Nova Store (paleta, cabecera, pie de página) y botón de WhatsApp.'
+package: 'Nova Store'
+core_version_requirement: ^10.3 || ^11
+configure: nova_ui.settings

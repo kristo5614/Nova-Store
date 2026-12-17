@@ -1,0 +1,10 @@
+nova_cuenta.mis_pedidos:
+  title: 'Mis pedidos'
+  route_name: nova_cuenta.mis_pedidos
+  menu_name: account
+  weight: -20
+nova_cuenta.registro:
+  title: 'Crear cuenta'
+  route_name: user.register
+  menu_name: account
+  weight: 5

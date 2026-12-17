@@ -1,0 +1,8 @@
+name: 'Nova Stripe'
+type: module
+description: 'Pasarela Stripe real para Drupal Commerce (PaymentIntents + Payment Element + webhook).'
+package: 'Nova Store'
+core_version_requirement: ^10.3 || ^11
+dependencies:
+  - commerce:commerce_payment
+  - commerce:commerce_checkout

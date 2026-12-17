@@ -1,0 +1,69 @@
+/* Mi cuenta / Mis pedidos - Nova Store (paleta crema / tinta / terracota) */
+.nc { max-width: 1040px; margin: 0 auto; padding: 1rem 0 3rem; font-family: var(--nv-font, system-ui, sans-serif); color: var(--nv-ink, #1d1a17); }
+.nc-eyebrow { display: block; font-size: .78rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--nv-accent, #b9563c); margin-bottom: .35rem; }
+.nc-h1 { font-family: var(--nv-serif, Georgia, serif); font-size: clamp(1.8rem, 3vw, 2.4rem); font-weight: 600; margin: 0; line-height: 1.15; }
+.nc-h2 { font-family: var(--nv-serif, Georgia, serif); font-size: 1.25rem; font-weight: 600; margin: 0 0 1rem; }
+.nc-sub, .nc-muted { color: var(--nv-muted, #776d63); }
+.nc-sub { margin: .5rem 0 0; }
+.nc-muted { font-size: .88rem; }
+.nc-cabecera { display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.75rem; }
+.nc-btn { display: inline-flex; align-items: center; justify-content: center; padding: .65rem 1.15rem; border-radius: 999px; background: var(--nv-ink, #1d1a17); color: #fff !important; font-weight: 600; font-size: .9rem; text-decoration: none !important; border: 1px solid var(--nv-ink, #1d1a17); transition: background .2s, color .2s; }
+.nc-btn:hover { background: var(--nv-accent, #b9563c); border-color: var(--nv-accent, #b9563c); }
+.nc-btn--claro { background: transparent; color: var(--nv-ink, #1d1a17) !important; border-color: var(--nv-line, #e7dfd4); }
+.nc-btn--claro:hover { background: var(--nv-sand, #f2ebe2); border-color: var(--nv-ink, #1d1a17); }
+.nc-btn--full { width: 100%; margin-top: .5rem; }
+.nc-lista { list-style: none; margin: 0; padding: 0; display: grid; gap: .9rem; }
+.nc-pedido { display: grid; grid-template-columns: auto 1fr auto auto; gap: 1.1rem; align-items: center; background: var(--nv-surface, #fff); border: 1px solid var(--nv-line, #e7dfd4); border-radius: var(--nv-radius, 18px); padding: 1rem 1.25rem; box-shadow: var(--nv-shadow); }
+.nc-pedido__fotos { display: flex; }
+.nc-pedido__fotos img, .nc-pedido__fotos .nc-ph { width: 56px; height: 56px; border-radius: 12px; object-fit: cover; border: 2px solid #fff; background: var(--nv-sand, #f2ebe2); margin-left: -14px; }
+.nc-pedido__fotos > :first-child { margin-left: 0; }
+.nc-pedido__top { display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; margin-bottom: .2rem; }
+.nc-pedido__total { font-weight: 700; font-size: 1.05rem; white-space: nowrap; }
+.nc-pedido__acciones { display: flex; gap: .5rem; flex-wrap: wrap; justify-content: flex-end; }
+.nc-estado { display: inline-block; padding: .25rem .7rem; border-radius: 999px; font-size: .78rem; font-weight: 700; white-space: nowrap; }
+.nc-estado--grande { font-size: .9rem; padding: .45rem 1rem; }
+.nc-estado--pendiente { background: #fbf0d9; color: #8a5a12; }
+.nc-estado--pagado { background: var(--nv-accent-soft, #f7e6df); color: var(--nv-accent-dark, #9a4430); }
+.nc-estado--enviado { background: var(--nv-ok-soft, #e3f2ea); color: var(--nv-ok, #2e7a57); }
+.nc-estado--cancelado { background: var(--nv-sand, #f2ebe2); color: var(--nv-muted, #776d63); }
+.nc-vacio { text-align: center; background: var(--nv-surface, #fff); border: 1px dashed var(--nv-line, #e7dfd4); border-radius: var(--nv-radius, 18px); padding: 3rem 1.5rem; }
+.nc-vacio h2 { font-family: var(--nv-serif, Georgia, serif); margin: 0 0 .5rem; }
+.nc-vacio p { color: var(--nv-muted, #776d63); margin: 0 0 1.25rem; }
+.nc-volver { display: inline-block; margin-bottom: 1rem; color: var(--nv-muted, #776d63) !important; text-decoration: none !important; font-weight: 600; font-size: .9rem; }
+.nc-volver:hover { color: var(--nv-accent, #b9563c) !important; }
+.nc-linea { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); margin: 0 0 1.75rem; padding: 1.25rem; background: var(--nv-surface, #fff); border: 1px solid var(--nv-line, #e7dfd4); border-radius: var(--nv-radius, 18px); counter-reset: paso; }
+.nc-linea li { position: relative; display: flex; flex-direction: column; align-items: center; gap: .5rem; font-size: .88rem; font-weight: 600; color: var(--nv-muted, #776d63); text-align: center; }
+.nc-linea li::before { content: ""; position: absolute; top: .55rem; left: -50%; width: 100%; height: 3px; background: var(--nv-line, #e7dfd4); z-index: 0; }
+.nc-linea li:first-child::before { display: none; }
+.nc-linea li.is-hecho::before { background: var(--nv-accent, #b9563c); }
+.nc-linea__punto { position: relative; z-index: 1; width: 1.1rem; height: 1.1rem; border-radius: 50%; background: #fff; border: 3px solid var(--nv-line, #e7dfd4); }
+.nc-linea li.is-hecho { color: var(--nv-ink, #1d1a17); }
+.nc-linea li.is-hecho .nc-linea__punto { background: var(--nv-accent, #b9563c); border-color: var(--nv-accent, #b9563c); }
+.nc-linea li.is-actual .nc-linea__punto { box-shadow: 0 0 0 5px var(--nv-accent-soft, #f7e6df); }
+.nc-aviso { background: var(--nv-sand, #f2ebe2); border-radius: 14px; padding: 1rem 1.25rem; margin-bottom: 1.5rem; color: var(--nv-ink-2, #3a332d); }
+.nc-grid { display: grid; grid-template-columns: 1.6fr 1fr; gap: 1.25rem; align-items: start; }
+.nc-card { background: var(--nv-surface, #fff); border: 1px solid var(--nv-line, #e7dfd4); border-radius: var(--nv-radius, 18px); padding: 1.5rem; box-shadow: var(--nv-shadow); }
+.nc-card--suave { background: var(--nv-sand, #f2ebe2); box-shadow: none; }
+.nc-card p { margin: 0 0 1rem; }
+.nc-items { list-style: none; margin: 0; padding: 0; }
+.nc-items li { display: grid; grid-template-columns: 56px 1fr auto; gap: .9rem; align-items: center; padding: .75rem 0; border-bottom: 1px solid var(--nv-line, #e7dfd4); }
+.nc-items img, .nc-items .nc-ph { width: 56px; height: 56px; border-radius: 12px; object-fit: cover; background: var(--nv-sand, #f2ebe2); display: block; }
+.nc-items small { display: block; color: var(--nv-muted, #776d63); }
+.nc-totales { margin-top: 1rem; display: grid; gap: .4rem; }
+.nc-totales div { display: flex; justify-content: space-between; color: var(--nv-muted, #776d63); }
+.nc-totales__total { color: var(--nv-ink, #1d1a17) !important; font-size: 1.15rem; padding-top: .5rem; border-top: 1px solid var(--nv-line, #e7dfd4); }
+.nc-totales__total strong { color: var(--nv-accent, #b9563c); }
+.nc-cuenta-acciones { display: flex; gap: .6rem; flex-wrap: wrap; margin: 0 0 1.5rem; }
+/* Login y registro */
+.nc-form { max-width: 460px; background: var(--nv-surface, #fff); border: 1px solid var(--nv-line, #e7dfd4); border-radius: var(--nv-radius, 18px); padding: 1.75rem; box-shadow: var(--nv-shadow); }
+.nc-form input[type="text"], .nc-form input[type="email"], .nc-form input[type="password"] { width: 100%; max-width: 100%; border-radius: 12px; }
+.nc-intro { margin: 0 0 1.25rem; color: var(--nv-muted, #776d63); }
+.nc-alt { margin: 1rem 0 0; font-size: .9rem; color: var(--nv-muted, #776d63); width: 100%; }
+.nc-alt a { color: var(--nv-accent, #b9563c); font-weight: 600; }
+@media (max-width: 760px) {
+  .nc-pedido { grid-template-columns: auto 1fr; }
+  .nc-pedido__total { grid-column: 2; }
+  .nc-pedido__acciones { grid-column: 1 / -1; justify-content: stretch; }
+  .nc-pedido__acciones .nc-btn { flex: 1; }
+  .nc-grid { grid-template-columns: 1fr; }
+}

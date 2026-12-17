@@ -1,0 +1,24 @@
+nova_pagos.checkout:
+  path: '/mercadopago/checkout/{commerce_order}'
+  defaults:
+    _controller: '\Drupal\nova_pagos\Controller\MercadoPagoController::pagina'
+    _title: 'Pago seguro con Mercado Pago'
+  requirements:
+    _custom_access: '\Drupal\nova_pagos\Controller\MercadoPagoController::acceso'
+  options:
+    no_cache: TRUE
+    parameters:
+      commerce_order:
+        type: entity:commerce_order
+nova_pagos.procesar:
+  path: '/mercadopago/procesar/{commerce_order}'
+  methods: [POST]
+  defaults:
+    _controller: '\Drupal\nova_pagos\Controller\MercadoPagoController::procesar'
+  requirements:
+    _custom_access: '\Drupal\nova_pagos\Controller\MercadoPagoController::acceso'
+  options:
+    no_cache: TRUE
+    parameters:
+      commerce_order:
+        type: entity:commerce_order

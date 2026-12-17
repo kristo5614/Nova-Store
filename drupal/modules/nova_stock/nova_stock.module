@@ -1,0 +1,93 @@
+<?php
+
+/**
+ * @file
+ * Nova Stock: stock visible en la tienda y validación antes de pagar.
+ */
+
+use Drupal\Core\Entity\Display\EntityViewDisplayInterface;
+use Drupal\Core\Form\FormStateInterface;
+use Drupal\node\NodeInterface;
+
+/**
+ * Texto y clase del indicador de stock.
+ */
+function nova_stock_indicador(int $stock): array {
+  if ($stock < 1) {
+    return ['Agotado', 'nova-stock--agotado'];
+  }
+  if ($stock <= 3) {
+    return [$stock === 1 ? '¡Última unidad!' : '¡Últimas ' . $stock . ' unidades!', 'nova-stock--pocas'];
+  }
+  return [$stock . ' unidades disponibles', 'nova-stock--ok'];
+}
+
+/**
+ * Render array del indicador.
+ */
+function nova_stock_badge(int $stock): array {
+  [$texto, $clase] = nova_stock_indicador($stock);
+  return [
+    '#type' => 'html_tag',
+    '#tag' => 'p',
+    '#attributes' => ['class' => ['nova-stock', $clase]],
+    '#value' => '<span class="nova-stock__punto" aria-hidden="true"></span>Stock: <strong>' . htmlspecialchars($texto) . '</strong>',
+    '#attached' => ['library' => ['nova_stock/stock']],
+  ];
+}
+
+/**
+ * Implements hook_node_view(): stock en la ficha del producto.
+ */
+function nova_stock_node_view(array &$build, NodeInterface $node, EntityViewDisplayInterface $display, $view_mode) {
+  if ($node->bundle() !== 'producto' || $view_mode !== 'full' || !$node->hasField('field_stock')) {
+    return;
+  }
+  // El campo "crudo" se reemplaza por el indicador.
+  unset($build['field_stock']);
+  $build['nova_stock'] = nova_stock_badge((int) $node->get('field_stock')->value) + ['#weight' => 5];
+  $build['#cache']['tags'][] = 'node:' . $node->id();
+}
+
+/**
+ * Implements hook_form_FORM_ID_alter(): stock en /comprar/{id}.
+ */
+function nova_stock_form_nova_agregar_al_carrito_alter(array &$form, FormStateInterface $form_state) {
+  $nid = $form_state->get('producto_id');
+  $node = $nid ? \Drupal::entityTypeManager()->getStorage('node')->load($nid) : NULL;
+  if ($node && $node->hasField('field_stock')) {
+    $form['nova_stock'] = nova_stock_badge((int) $node->get('field_stock')->value) + ['#weight' => -40];
+  }
+  if (isset($form['agotado'])) {
+    unset($form['agotado']);
+  }
+}
+
+/**
+ * Implements hook_form_alter(): valida stock en carrito y checkout.
+ */
+function nova_stock_form_alter(array &$form, FormStateInterface $form_state, $form_id) {
+  if (str_starts_with($form_id, 'commerce_checkout_flow_')) {
+    $form['#validate'][] = 'nova_stock_validar_checkout';
+  }
+}
+
+/**
+ * Valida que el pedido del checkout no supere el stock.
+ */
+function nova_stock_validar_checkout(array &$form, FormStateInterface $form_state) {
+  $flow = $form_state->getFormObject();
+  if (!method_exists($flow, 'getOrder')) {
+    return;
+  }
+  foreach (\Drupal::service('nova_stock.manager')->faltantes($flow->getOrder()) as $error) {
+    $form_state->setErrorByName('', $error);
+  }
+}
+
+/**
+ * Implements hook_preprocess_HOOK(): estilos del stock en el catálogo.
+ */
+function nova_stock_preprocess_nova_catalogo(&$variables) {
+  $variables['#attached']['library'][] = 'nova_stock/stock';
+}

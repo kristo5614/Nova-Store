@@ -1,0 +1,7 @@
+nova_ui.settings:
+  path: '/admin/config/system/nova-store'
+  defaults:
+    _form: '\Drupal\nova_ui\Form\NovaUiSettingsForm'
+    _title: 'Nova Store: WhatsApp y diseño'
+  requirements:
+    _permission: 'administer site configuration'

@@ -1,0 +1,8 @@
+name: 'Nova Pagos (Mercado Pago)'
+type: module
+description: 'Pasarela Mercado Pago para Drupal Commerce en modo prueba (simulada): tarjeta y Yape, sin cobros reales.'
+package: 'Nova Store'
+core_version_requirement: ^10.3 || ^11
+dependencies:
+  - commerce:commerce_payment
+  - commerce:commerce_checkout

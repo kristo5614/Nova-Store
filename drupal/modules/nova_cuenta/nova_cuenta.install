@@ -1,0 +1,30 @@
+<?php
+
+/**
+ * @file
+ * Activa el registro de clientes.
+ */
+
+/**
+ * Implements hook_install().
+ */
+function nova_cuenta_install() {
+  // Los visitantes pueden crear su cuenta sin aprobación del administrador.
+  // Sin servidor de correo, la cuenta queda activa con la contraseña elegida.
+  \Drupal::configFactory()->getEditable('user.settings')
+    ->set('register', 'visitors')
+    ->set('verify_mail', FALSE)
+    ->save();
+  // En el checkout: comprar como invitado, iniciar sesión o crear cuenta.
+  $flow = \Drupal::configFactory()->getEditable('commerce_checkout.commerce_checkout_flow.default');
+  if (!$flow->isNew()) {
+    $flow->set('configuration.panes.login.allow_registration', TRUE)->save();
+  }
+}
+
+/**
+ * Implements hook_uninstall().
+ */
+function nova_cuenta_uninstall() {
+  \Drupal::configFactory()->getEditable('user.settings')->set('register', 'admin_only')->save();
+}

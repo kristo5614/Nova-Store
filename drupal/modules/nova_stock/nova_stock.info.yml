@@ -1,0 +1,9 @@
+name: 'Nova Stock'
+type: module
+description: 'Muestra el stock disponible y lo descuenta automáticamente al confirmarse el pago de un pedido.'
+package: 'Nova Store'
+core_version_requirement: ^10.3 || ^11
+dependencies:
+  - commerce:commerce_order
+  - commerce:commerce_cart
+  - nova_pedidos

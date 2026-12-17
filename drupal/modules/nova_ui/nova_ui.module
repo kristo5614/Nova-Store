@@ -1,0 +1,146 @@
+<?php
+
+/**
+ * @file
+ * Nova UI: diseño global de la tienda y botón flotante de WhatsApp.
+ */
+
+use Drupal\Core\Form\FormStateInterface;
+use Drupal\Core\Url;
+use Drupal\Component\Utility\Html;
+use Drupal\Component\Utility\Xss;
+
+/**
+ * Indica si la ruta actual es de administración.
+ */
+function _nova_ui_es_admin(): bool {
+  return \Drupal::service('router.admin_context')->isAdminRoute();
+}
+
+/**
+ * Implements hook_page_attachments().
+ */
+function nova_ui_page_attachments(array &$attachments) {
+  if (_nova_ui_es_admin()) {
+    return;
+  }
+  $config = \Drupal::config('nova_ui.settings');
+  $attachments['#attached']['library'][] = 'nova_ui/global';
+  $attachments['#attached']['drupalSettings']['novaUi'] = [
+    'whatsapp' => preg_replace('/\D+/', '', (string) $config->get('whatsapp_number')),
+    'anuncio' => Xss::filter((string) $config->get('anuncio'), ['strong', 'em', 'a']),
+  ];
+  $attachments['#cache']['tags'][] = 'config:nova_ui.settings';
+}
+
+/**
+ * Implements hook_page_bottom().
+ */
+function nova_ui_page_bottom(array &$page_bottom) {
+  if (_nova_ui_es_admin()) {
+    return;
+  }
+  $config = \Drupal::config('nova_ui.settings');
+  $numero = preg_replace('/\D+/', '', (string) $config->get('whatsapp_number'));
+  $mensaje = (string) $config->get('whatsapp_message');
+  $wa_url = 'https://wa.me/' . $numero . ($mensaje !== '' ? '?text=' . rawurlencode($mensaje) : '');
+
+  $page_bottom['nova_ui'] = [
+    '#type' => 'inline_template',
+    '#template' => '
+<footer class="nova-footer" role="contentinfo">
+  <div class="nova-footer__inner">
+    <div>
+      <div class="nova-footer__brand">Nova Store<span>.</span></div>
+      <p>Zapatos, carteras y accesorios con estilo. Compra en línea con pago seguro y atención personalizada.</p>
+    </div>
+    <div>
+      <h4>Tienda</h4>
+      <ul>
+        <li><a href="{{ catalogo }}">Catálogo</a></li>
+        <li><a href="{{ carrito }}">Mi carrito</a></li>
+        <li><a href="{{ cuenta }}">Mi cuenta</a></li>
+        <li><a href="{{ pedidos }}">Mis pedidos</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Ayuda</h4>
+      <ul>
+        <li><a href="{{ wa_url }}" target="_blank" rel="noopener">WhatsApp +{{ numero }}</a></li>
+        <li><a href="{{ catalogo }}">Cambios y devoluciones</a></li>
+        <li><a href="{{ catalogo }}">Envíos a todo el Perú</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Pagos seguros</h4>
+      <p>Aceptamos tarjetas de crédito y débito.</p>
+      <div class="nova-footer__pagos"><span>VISA</span><span>Mastercard</span><span>Amex</span><span>Diners</span></div>
+    </div>
+  </div>
+  <div class="nova-footer__bottom"><span>© {{ anio }} Nova Store. Todos los derechos reservados.</span><span>Lima, Perú</span></div>
+</footer>
+<a class="nova-whatsapp" href="{{ wa_url }}" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">
+  <span class="nova-whatsapp__label">¿Dudas? Escríbenos</span>
+  <span class="nova-whatsapp__btn"><svg viewBox="0 0 32 32" aria-hidden="true" fill="currentColor"><path d="M16.04 3C9.4 3 4 8.4 4 15.04c0 2.12.55 4.19 1.6 6.02L4 29l8.12-1.57a12 12 0 0 0 3.92.66h.01C22.68 28.09 28 22.69 28 16.05 28 9.4 22.68 3 16.04 3Zm5.45 15.46c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.23 1.36.2 1.87.12.57-.08 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.13-.27-.2-.57-.35Z"/></svg></span>
+</a>',
+    '#context' => [
+      'wa_url' => $wa_url,
+      'numero' => $numero,
+      'anio' => date('Y'),
+      'catalogo' => Url::fromUserInput('/catalogo')->toString(),
+      'carrito' => Url::fromRoute('commerce_cart.page')->toString(),
+      'cuenta' => Url::fromRoute('user.page')->toString(),
+      'pedidos' => Url::fromUserInput('/mis-pedidos')->toString(),
+    ],
+    '#cache' => ['tags' => ['config:nova_ui.settings']],
+  ];
+}
+
+/**
+ * Implements hook_form_FORM_ID_alter() para "Agregar al carrito".
+ */
+function nova_ui_form_nova_agregar_al_carrito_alter(array &$form, FormStateInterface $form_state) {
+  $nid = $form_state->get('producto_id');
+  if (!$nid) {
+    return;
+  }
+  $ruta = \Drupal::service('extension.list.module')->getPath('nova_catalogo') . '/imagenes/' . (int) $nid . '.webp';
+  if (file_exists(DRUPAL_ROOT . '/' . $ruta)) {
+    $form['nova_foto'] = [
+      '#markup' => '<div class="nova-agregar__foto"><img src="' . base_path() . $ruta . '" alt=""></div>',
+      '#weight' => -100,
+    ];
+  }
+  if (isset($form['producto']['#plain_text'])) {
+    $form['producto'] = [
+      '#markup' => '<div class="nova-agregar__nombre">' . Html::escape($form['producto']['#plain_text']) . '</div><p class="nova-agregar__nota">Elige la cantidad y agrégalo a tu carrito. Pago seguro con tarjeta de crédito o débito.</p>',
+      '#weight' => -50,
+    ];
+  }
+}
+
+/**
+ * Implements hook_form_alter(): textos del carrito en español.
+ */
+function nova_ui_form_alter(array &$form, FormStateInterface $form_state, $form_id) {
+  if (str_starts_with($form_id, 'views_form_commerce_cart_form_')) {
+    if (isset($form['actions']['submit'])) {
+      $form['actions']['submit']['#value'] = t('Actualizar carrito');
+    }
+    if (isset($form['actions']['checkout'])) {
+      $form['actions']['checkout']['#value'] = t('Finalizar compra');
+      $form['actions']['checkout']['#attributes']['class'][] = 'button--primary';
+    }
+  }
+}
+
+/**
+ * Implements hook_preprocess_HOOK() para el mensaje final del checkout.
+ */
+function nova_ui_preprocess_commerce_checkout_completion_message(&$variables) {
+  $orden = $variables['order_entity'] ?? NULL;
+  $numero = $orden ? $orden->getOrderNumber() ?: $orden->id() : '';
+  $variables['message'] = [
+    '#markup' => '<h2 class="nova-gracias">&iexcl;Gracias por tu compra!</h2><p>Tu n&uacute;mero de pedido es <strong>#' . (int) $numero . '</strong>. Te enviaremos la confirmaci&oacute;n a tu correo.</p><p>&iquest;Dudas con tu pedido? Escr&iacute;benos por WhatsApp.</p>',
+  ];
+}

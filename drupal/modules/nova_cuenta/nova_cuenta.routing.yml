@@ -1,0 +1,22 @@
+nova_cuenta.mis_pedidos:
+  path: '/mis-pedidos'
+  defaults:
+    _controller: '\Drupal\nova_cuenta\Controller\MisPedidosController::lista'
+    _title: 'Mis pedidos'
+  requirements:
+    _user_is_logged_in: 'TRUE'
+  options:
+    no_cache: TRUE
+nova_cuenta.pedido:
+  path: '/mis-pedidos/{commerce_order}'
+  defaults:
+    _controller: '\Drupal\nova_cuenta\Controller\MisPedidosController::detalle'
+    _title_callback: '\Drupal\nova_cuenta\Controller\MisPedidosController::titulo'
+  requirements:
+    _custom_access: '\Drupal\nova_cuenta\Controller\MisPedidosController::acceso'
+    commerce_order: \d+
+  options:
+    no_cache: TRUE
+    parameters:
+      commerce_order:
+        type: entity:commerce_order

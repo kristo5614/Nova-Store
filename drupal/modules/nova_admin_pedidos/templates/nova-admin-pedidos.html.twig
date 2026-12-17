@@ -1,0 +1,52 @@
+<div class="nap">
+  <div class="nap-resumen">
+    <a class="nap-tile {{ not filtro.estado ? 'is-activo' }}" href="{{ filtro.accion }}">
+      <span>Todos</span><strong>{{ resumen.todos }}</strong>
+    </a>
+    {% for e in resumen.estados %}
+      <a class="nap-tile nap-tile--{{ e.clase }} {{ e.activo ? 'is-activo' }}" href="{{ e.url }}">
+        <span>{{ e.etiqueta }}</span><strong>{{ e.n }}</strong>
+      </a>
+    {% endfor %}
+    <div class="nap-tile nap-tile--venta"><span>Total vendido (pagados)</span><strong>{{ resumen.vendido }}</strong></div>
+  </div>
+
+  <form class="nap-filtro" method="get" action="{{ filtro.accion }}">
+    <label>Estado
+      <select name="estado">
+        {% for valor, texto in filtro.opciones %}
+          <option value="{{ valor }}" {{ filtro.estado == valor ? 'selected' }}>{{ texto }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label>Buscar
+      <input type="search" name="q" value="{{ filtro.q }}" placeholder="Nº de pedido o correo">
+    </label>
+    <button type="submit" class="button button--primary">Filtrar</button>
+    {% if filtro.estado or filtro.q %}<a class="nap-limpiar" href="{{ filtro.accion }}">Quitar filtros</a>{% endif %}
+  </form>
+
+  {% if filas %}
+    <div class="nap-tabla-wrap">
+      <table class="nap-tabla">
+        <thead><tr><th>Pedido</th><th>Cliente</th><th>Fecha</th><th>Productos</th><th class="nap-num">Total</th><th>Estado</th><th></th></tr></thead>
+        <tbody>
+          {% for f in filas %}
+            <tr>
+              <td><a href="{{ f.url }}"><strong>#{{ f.numero }}</strong></a></td>
+              <td>{{ f.cliente }}<small>{{ f.correo }}</small></td>
+              <td>{{ f.fecha }}</td>
+              <td class="nap-productos">{% for p in f.productos %}<span>{{ p }}</span>{% endfor %}</td>
+              <td class="nap-num"><strong>{{ f.total }}</strong></td>
+              <td><span class="nap-estado nap-estado--{{ f.estado.clase }}">{{ f.estado.etiqueta }}</span></td>
+              <td><a class="button button--small" href="{{ f.url }}">Ver detalle</a></td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {{ pager }}
+  {% else %}
+    <p class="nap-vacio">No hay pedidos con estos filtros.</p>
+  {% endif %}
+</div>

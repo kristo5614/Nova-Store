@@ -1,0 +1,44 @@
+/* Pedidos (administrador) - Nova Store: crema #faf7f2, tinta #1d1a17, terracota #b9563c */
+.nap { --a: #b9563c; --a-soft: #f7e6df; --ink: #1d1a17; --muted: #776d63; --line: #e7dfd4; --sand: #f2ebe2; color: var(--ink); }
+.nap-muted { color: var(--muted); }
+.nap-resumen { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: .75rem; margin-bottom: 1.25rem; }
+.nap-tile { display: flex; flex-direction: column; gap: .25rem; padding: .9rem 1rem; border-radius: 14px; background: #fff; border: 1px solid var(--line); text-decoration: none !important; color: var(--ink) !important; }
+.nap-tile span { font-size: .82rem; color: var(--muted); }
+.nap-tile strong { font-size: 1.5rem; }
+.nap-tile.is-activo { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+.nap-tile--venta { background: var(--ink); border-color: var(--ink); color: #fff !important; }
+.nap-tile--venta span { color: #d9cfc4; }
+.nap-filtro { display: flex; flex-wrap: wrap; gap: .75rem 1rem; align-items: flex-end; background: #faf7f2; border: 1px solid var(--line); border-radius: 14px; padding: 1rem; margin-bottom: 1.25rem; }
+.nap-filtro label { display: flex; flex-direction: column; gap: .3rem; font-weight: 600; font-size: .85rem; }
+.nap-filtro select, .nap-filtro input { min-width: 220px; padding: .5rem .7rem; border: 1px solid #c9bfb3; border-radius: 8px; background: #fff; font: inherit; }
+.nap-filtro .button { margin: 0; }
+.nap-limpiar { align-self: center; }
+.nap-tabla-wrap { overflow-x: auto; }
+.nap-tabla { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; margin-bottom: 1rem; }
+.nap-tabla th { text-align: start; font-size: .78rem; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); background: #faf7f2; padding: .7rem .8rem; border-bottom: 1px solid var(--line); }
+.nap-tabla td { padding: .75rem .8rem; border-bottom: 1px solid var(--line); vertical-align: middle; }
+.nap-tabla td small { display: block; color: var(--muted); }
+.nap-tabla tbody tr:hover { background: #fdfbf8; }
+.nap-num { text-align: end !important; white-space: nowrap; }
+.nap-productos span { display: block; font-size: .88rem; }
+.nap-estado { display: inline-block; padding: .25rem .7rem; border-radius: 999px; font-size: .78rem; font-weight: 700; white-space: nowrap; }
+.nap-estado--grande { font-size: .95rem; padding: .45rem 1rem; }
+.nap-estado--pendiente { background: #fbf0d9; color: #8a5a12; }
+.nap-estado--pagado { background: var(--a-soft); color: #9a4430; }
+.nap-estado--enviado { background: #e3f2ea; color: #2e7a57; }
+.nap-estado--cancelado { background: var(--sand); color: var(--muted); }
+.nap-tile--pendiente strong { color: #8a5a12; }
+.nap-tile--pagado strong { color: var(--a); }
+.nap-tile--enviado strong { color: #2e7a57; }
+.nap-vacio { padding: 2rem; text-align: center; background: #fff; border: 1px dashed var(--line); border-radius: 14px; }
+.nap-volver { display: inline-block; margin-bottom: 1rem; font-weight: 600; }
+.nap-cabecera { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
+.nap-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 1.25rem; align-items: start; }
+.nap-card { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 1.25rem; }
+.nap-card--suave { background: #faf7f2; }
+.nap-card h2 { font-size: 1.1rem; margin: 0 0 .75rem; }
+.nap-card h2:not(:first-child) { margin-top: 1.5rem; }
+.nap-foto img { width: 48px; height: 48px; object-fit: cover; border-radius: 10px; display: block; }
+.nap-total { color: var(--a); font-weight: 700; font-size: 1.1rem; }
+.nap .button--danger { background: #fff; color: #a3321f; border: 1px solid #a3321f; }
+@media (max-width: 900px) { .nap-grid { grid-template-columns: 1fr; } }

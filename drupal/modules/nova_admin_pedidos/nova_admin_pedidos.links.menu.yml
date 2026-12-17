@@ -1,0 +1,6 @@
+nova_admin_pedidos.lista:
+  title: 'Pedidos Nova Store'
+  description: 'Todos los pedidos con su estado, cliente y productos.'
+  route_name: nova_admin_pedidos.lista
+  parent: system.admin
+  weight: -9

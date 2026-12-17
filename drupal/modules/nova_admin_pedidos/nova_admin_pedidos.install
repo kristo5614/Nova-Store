@@ -1,0 +1,30 @@
+<?php
+
+/**
+ * @file
+ * Flujo de estados con "enviado" para los pedidos.
+ */
+
+/**
+ * Implements hook_install().
+ *
+ * Pasa el tipo de pedido al flujo de Commerce "order_fulfillment":
+ * borrador (pendiente de pago) → en preparación (pagado) → completado
+ * (enviado), con opción de cancelar.
+ */
+function nova_admin_pedidos_install() {
+  $tipo = \Drupal::configFactory()->getEditable('commerce_order.commerce_order_type.default');
+  if (!$tipo->isNew()) {
+    \Drupal::state()->set('nova_admin_pedidos.workflow_anterior', $tipo->get('workflow'));
+    $tipo->set('workflow', 'order_fulfillment')->save();
+  }
+}
+
+/**
+ * Implements hook_uninstall().
+ */
+function nova_admin_pedidos_uninstall() {
+  $anterior = \Drupal::state()->get('nova_admin_pedidos.workflow_anterior', 'order_default');
+  \Drupal::configFactory()->getEditable('commerce_order.commerce_order_type.default')->set('workflow', $anterior)->save();
+  \Drupal::state()->delete('nova_admin_pedidos.workflow_anterior');
+}

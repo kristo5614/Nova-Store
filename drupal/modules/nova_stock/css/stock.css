@@ -1,0 +1,10 @@
+/* Indicador de stock - Nova Store (paleta crema / tinta / terracota) */
+.nova-stock { display: inline-flex; align-items: center; gap: .5rem; margin: .75rem 0 1rem; padding: .45rem .9rem; border-radius: 999px; font-size: .9rem; font-weight: 500; border: 1px solid var(--nv-line, #e7dfd4); background: var(--nv-surface, #fff); color: var(--nv-ink-2, #3a332d); }
+.nova-stock strong { font-weight: 700; }
+.nova-stock__punto { width: .6rem; height: .6rem; border-radius: 50%; background: currentColor; flex: none; }
+.nova-stock--ok { color: var(--nv-ok, #2e7a57); background: var(--nv-ok-soft, #e3f2ea); border-color: transparent; }
+.nova-stock--pocas { color: var(--nv-accent-dark, #9a4430); background: var(--nv-accent-soft, #f7e6df); border-color: transparent; }
+.nova-stock--agotado { color: var(--nv-muted, #776d63); background: var(--nv-sand, #f2ebe2); border-color: transparent; }
+.nova-stock-cat { display: inline-block; margin-top: .35rem; font-size: .8rem; font-weight: 600; color: var(--nv-ok, #2e7a57); }
+.nova-stock-cat--pocas { color: var(--nv-accent, #b9563c); }
+.nova-stock-cat--agotado { color: var(--nv-muted, #776d63); }
