@@ -1,92 +1,109 @@
 # Nova Store
 
-Tienda en línea de moda y accesorios construida con **Drupal 11** y **Drupal Commerce 3**, desplegada en AWS EC2. Incluye pasarela de pago con **Stripe** (modo prueba), un **chatbot** de atención hecho en **n8n**, contacto por **WhatsApp**, cuentas de cliente con seguimiento de pedidos, panel de pedidos para el administrador y control de stock.
+Tienda en línea de moda y accesorios hecha con **Drupal 11**, **Drupal Commerce 3** y **PostgreSQL**. Es el proyecto completo tal como corre en el servidor (AWS EC2, Ubuntu + Apache + PHP 8.3): código propio, configuración exportada, imágenes de productos y una base de datos de ejemplo.
 
-## Arquitectura
+Funciones principales:
 
-| Servidor | Función | Software |
-|---|---|---|
-| `servidor-pruebas` | Tienda | Ubuntu, Apache, PHP 8.3, PostgreSQL, Drupal 11 + Commerce 3 |
-| `nuevo` | Chatbot | Ubuntu, Docker, n8n, Caddy (HTTPS con sslip.io) |
+- Catálogo de productos con stock visible, carrito y checkout.
+- Pago con tarjeta mediante **Stripe** (modo prueba).
+- Botón de **WhatsApp** flotante y por producto.
+- **Chatbot** conectado a un flujo de n8n.
+- Cuentas de cliente con seguimiento de pedidos (`/mis-pedidos`).
+- Panel de pedidos para el administrador (`/admin/nova/pedidos`).
 
-- El widget de chat de la tienda envía los mensajes al webhook del flujo `drupal` de n8n.
-- n8n consulta el catálogo por la red privada (`/api/nova/productos`) y responde con un agente que usa Google Gemini.
-- Los pagos con tarjeta van directo a Stripe con el Payment Element; Drupal confirma el pago consultando la API de Stripe.
-
-## Estructura del repositorio
+## Estructura
 
 ```
-drupal/
-  modules/            Módulos propios (van en web/modules/custom/)
-  pruebas/            Scripts de prueba de compra de punta a punta
-  scripts/            Script auxiliar para mostrar stock en el catálogo
-n8n/
-  workflow-drupal.json   Flujo del chatbot (sin credenciales)
-  docker-compose.yml     n8n en Docker (valores de ejemplo)
-  Caddyfile              Proxy inverso HTTPS (valores de ejemplo)
-  .env.example           Variables de entorno de ejemplo
-docs/
-  NOTAS_TECNICAS.md   Detalle técnico de cada módulo y de las pruebas
-manuales/
-  Manual_Instalacion_Nova_Store.docx
-  Manual_Configuracion_Nova_Store.docx
-  Manual_Uso_Nova_Store.docx
-  Manual_Consultas_SQL_Nova_Store.docx
-  consultas_nova_store.sql
-  fuente/             Scripts e imágenes para regenerar los manuales
+composer.json / composer.lock   Dependencias (Drupal core, Commerce, Drush)
+config/sync/                    Configuración exportada del sitio (drush cex)
+database/nova_store.sql.gz      Base de datos de ejemplo, sin contraseñas ni claves
+web/modules/custom/             Módulos propios de Nova Store
+web/sites/default/files/        Imágenes de los productos
+web/sites/default/settings.example.php   Plantilla de settings.php
 ```
 
-## Módulos de Drupal
+## Módulos propios
 
 | Módulo | Qué hace |
 |---|---|
-| `nova_ui` | Diseño global (paleta, cabecera, pie), botón flotante y por producto de WhatsApp. Ajustes en `/admin/config/system/nova-store`. |
-| `nova_stripe` | Pasarela Stripe real para Commerce: PaymentIntents, Payment Element y webhook `/payment/notify/stripe`. |
-| `nova_pagos` | Pasarela Mercado Pago simulada (tarjeta y Yape), para demostraciones. Desactivada por defecto. |
-| `nova_cuenta` | Registro de clientes y página `/mis-pedidos` con el estado de cada pedido. |
-| `nova_admin_pedidos` | Panel `/admin/nova/pedidos`: filtrar pedidos, marcarlos como enviados o cancelarlos. |
+| `nova_catalogo` | Catálogo público (`/catalogo`) y API de productos (`/api/nova/productos`) que consume el chatbot. |
+| `nova_pedidos` | Página de compra `/comprar/{id}` y formulario para agregar al carrito. |
+| `nova_ui` | Diseño de toda la tienda (paleta, cabecera, pie) y WhatsApp. Ajustes en `/admin/config/system/nova-store`. |
+| `nova_chat` | Widget de chat de n8n en las páginas públicas. |
+| `nova_stripe` | Pasarela Stripe: PaymentIntents, Payment Element y webhook `/payment/notify/stripe`. |
+| `nova_pagos` | Pasarela Mercado Pago simulada (tarjeta y Yape). Queda desactivada. |
+| `nova_cuenta` | Registro de clientes y página "Mis pedidos" con el estado de cada pedido. |
+| `nova_admin_pedidos` | Panel del administrador: filtrar pedidos, marcarlos como enviados o cancelarlos. |
 | `nova_stock` | Muestra el stock y lo descuenta al confirmarse el pago; lo repone al cancelar. |
 
-## Instalación (resumen)
+## Instalación
 
-La guía completa está en `manuales/Manual_Instalacion_Nova_Store.docx`.
+Requisitos: Ubuntu 24.04, Apache 2.4, PHP 8.3, PostgreSQL 16 y Composer 2.
 
-### Tienda (Drupal)
+### 1. Paquetes del servidor
 
 ```bash
-sudo apt-get install -y apache2 postgresql php8.3 php8.3-{pgsql,gd,xml,mbstring,curl,zip} composer
-composer create-project drupal/recommended-project:^11 /var/www/catalogo-ia
+sudo apt-get update
+sudo apt-get install -y apache2 postgresql libapache2-mod-php8.3 \
+  php8.3-{cli,pgsql,gd,xml,mbstring,curl,zip,intl,bcmath} composer unzip git
+sudo a2enmod rewrite
+```
+
+### 2. Código
+
+```bash
+sudo git clone https://github.com/kristo5614/Nova-Store.git /var/www/catalogo-ia
+sudo chown -R ubuntu:www-data /var/www/catalogo-ia
 cd /var/www/catalogo-ia
-composer require drush/drush drupal/commerce
-# Instalar Drupal desde el navegador (PostgreSQL) y luego copiar los módulos:
-sudo cp -r <repo>/drupal/modules/nova_* web/modules/custom/
-sudo chown -R www-data:www-data web/modules/custom
-sudo -u www-data vendor/bin/drush en nova_ui nova_stripe nova_cuenta nova_admin_pedidos nova_stock -y
+composer install --no-dev
+```
+
+En `/etc/apache2/sites-available/000-default.conf` poner `DocumentRoot /var/www/catalogo-ia/web` y `AllowOverride All` para ese directorio. Luego `sudo systemctl reload apache2`.
+
+### 3. Base de datos
+
+```bash
+sudo -u postgres psql -c "CREATE USER catalogo_nova WITH PASSWORD '<contraseña>';"
+sudo -u postgres createdb -O catalogo_nova catalogo_ia
+gunzip -c database/nova_store.sql.gz | sudo -u postgres psql -q catalogo_ia
+sudo -u postgres psql -d catalogo_ia -c "GRANT ALL ON ALL TABLES IN SCHEMA public TO catalogo_nova; GRANT ALL ON ALL SEQUENCES IN SCHEMA public TO catalogo_nova;"
+```
+
+### 4. settings.php
+
+```bash
+cp web/sites/default/settings.example.php web/sites/default/settings.php
+# Completar usuario, contraseña y hash_salt
+sudo mkdir -p web/sites/default/files
+sudo chown -R www-data:www-data web/sites/default/files
+```
+
+### 5. Contraseña del administrador y caché
+
+La base de ejemplo no trae contraseñas. Se asigna una nueva al usuario `admin`:
+
+```bash
+sudo -u www-data vendor/bin/drush upwd admin '<nueva-contraseña>'
 sudo -u www-data vendor/bin/drush cr
 ```
 
-Claves de Stripe (modo prueba) en **Comercio > Configuración > Pasarelas de pago > Stripe**, o por terminal:
+Para instalar desde cero en lugar de usar el dump: instalar Drupal con el perfil estándar en PostgreSQL y luego `drush cim -y` (en ese caso, primero hay que igualar el UUID del sitio al de `config/sync/system.site.yml`).
+
+### 6. Stripe (modo prueba)
+
+Las claves no están en el repositorio. Se cargan en **Comercio > Configuración > Pasarelas de pago > Stripe** o por terminal:
 
 ```bash
 sudo -u www-data vendor/bin/drush cset commerce_payment.commerce_payment_gateway.stripe configuration.publishable_key 'pk_test_...' -y
 sudo -u www-data vendor/bin/drush cset commerce_payment.commerce_payment_gateway.stripe configuration.secret_key 'sk_test_...' -y
 ```
 
-Las claves nunca se guardan en el código: quedan en la configuración de Drupal.
+Tarjeta de prueba: `4242 4242 4242 4242`, cualquier fecha futura y cualquier CVC.
 
-### Chatbot (n8n)
+### 7. Chatbot
 
-```bash
-sudo apt-get install -y docker.io docker-compose-v2 caddy
-mkdir -p ~/n8n && cp <repo>/n8n/docker-compose.yml <repo>/n8n/.env.example ~/n8n/
-cd ~/n8n && cp .env.example .env   # completar N8N_HOST y N8N_ENCRYPTION_KEY
-sudo docker compose up -d
-sudo cp <repo>/n8n/Caddyfile /etc/caddy/Caddyfile   # cambiar el dominio
-sudo systemctl reload caddy
-```
+En `web/modules/custom/nova_chat/js/nova-chat.js` reemplazar `IP-N8N-CON-GUIONES` por la dirección pública del servidor de n8n (por ejemplo `18-212-244-184.sslip.io`) y ejecutar `drush cr`. En n8n, el nodo Chat Trigger del flujo debe permitir el origen de la tienda (`http://<IP de la tienda>`).
 
-En el editor de n8n: **Import from file** con `n8n/workflow-drupal.json`, crear la credencial de Google Gemini, ajustar en el nodo Chat Trigger el origen permitido (URL de la tienda) y activar el flujo. La URL del webhook se configura en el widget de chat de la tienda.
+## Datos de ejemplo
 
-## Pruebas de pago
-
-Con Stripe en modo prueba: tarjeta `4242 4242 4242 4242`, cualquier fecha futura y cualquier CVC. No se realizan cobros reales.
+La base incluye 15 productos, algunos pedidos de prueba y cuentas de cliente de ejemplo (`cliente.demo2`, `cliente3`). Los correos se reemplazaron por direcciones `@example.com` y las contraseñas se quitaron.

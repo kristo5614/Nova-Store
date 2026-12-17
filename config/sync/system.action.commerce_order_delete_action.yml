@@ -1,0 +1,16 @@
+uuid: 2b8d40f7-173f-4984-ad9e-2a0de0a301a9
+langcode: es
+status: true
+dependencies:
+  module:
+    - commerce_order
+  enforced:
+    module:
+      - commerce_order
+_core:
+  default_config_hash: Cj_fREZCx0NVDUfo3pDHFMUuCGTzoag_MUFspBxr3AQ
+id: commerce_order_delete_action
+label: 'Borrar pedido'
+type: commerce_order
+plugin: 'entity:delete_action:commerce_order'
+configuration: {  }

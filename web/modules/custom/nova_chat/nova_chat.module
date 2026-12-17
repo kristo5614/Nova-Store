@@ -1,0 +1,18 @@
+<?php
+
+/**
+ * @file
+ * Chat publico de Nova Store integrado con n8n.
+ */
+
+/**
+ * Implements hook_page_attachments().
+ */
+function nova_chat_page_attachments(array &$attachments): void {
+  // Evita que el chat aparezca sobre el panel de administracion de Drupal.
+  if (\Drupal::service('router.admin_context')->isAdminRoute()) {
+    return;
+  }
+
+  $attachments['#attached']['library'][] = 'nova_chat/widget';
+}

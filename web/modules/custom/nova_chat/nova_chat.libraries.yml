@@ -1,0 +1,11 @@
+widget:
+  css:
+    theme:
+      https://cdn.jsdelivr.net/npm/@n8n/chat/dist/style.css:
+        type: external
+      css/nova-chat.css: {}
+  js:
+    js/nova-chat.js:
+      attributes:
+        type: module
+      preprocess: false

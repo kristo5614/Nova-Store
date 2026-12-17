@@ -1,0 +1,8 @@
+name: 'Nova Store - Catálogo'
+type: module
+description: 'Catálogo público y API de consulta de productos para n8n.'
+package: Custom
+core_version_requirement: ^11
+dependencies:
+  - drupal:node
+  - drupal:taxonomy

@@ -1,0 +1,6 @@
+nova_catalogo.lista:
+  title: 'Catálogo'
+  description: 'Explora los productos disponibles en Nova Store'
+  route_name: nova_catalogo.lista
+  menu_name: main
+  weight: -10

@@ -1,0 +1,64 @@
+<div class="nova-catalogo">
+  <div class="nova-portada">
+    <span class="nova-eyebrow">NOVA STORE</span>
+    <h1>Encuentra tu próximo favorito</h1>
+    <p>Zapatos, carteras y accesorios para cada ocasión.</p>
+  </div>
+
+  <form class="nova-filtros" action="{{ path('nova_catalogo.lista') }}" method="get">
+    <label for="nova-q">Buscar producto</label>
+    <input id="nova-q" name="q" type="search" value="{{ busqueda }}" placeholder="Ej. tacón negro">
+    <label for="nova-categoria">Categoría</label>
+    <select id="nova-categoria" name="categoria">
+      <option value="">Todas las categorías</option>
+      {% for categoria in categorias %}
+        <option value="{{ categoria.id }}" {% if categoria_actual == categoria.id %}selected{% endif %}>{{ categoria.nombre }}</option>
+      {% endfor %}
+    </select>
+    <button type="submit">Buscar</button>
+  </form>
+
+  <div class="nova-acciones">
+    <a href="{{ path('commerce_cart.page') }}">Ver carrito</a>
+  </div>
+  <p class="nova-contador">{{ productos|length }} {{ productos|length == 1 ? 'producto' : 'productos' }}</p>
+  {% if productos %}
+    <div class="nova-grid">
+      {% for producto in productos %}
+        <article class="nova-tarjeta">
+          <a href="{{ producto.url }}" class="nova-foto">
+            {% if producto.imagen %}
+              <img src="{{ producto.imagen }}" alt="{{ producto.nombre }}" loading="lazy">
+            {% else %}
+              <span class="nova-sin-foto">Nova Store</span>
+            {% endif %}
+          </a>
+          <div class="nova-info">
+            <span class="nova-categoria">{{ producto.categoria }}</span>
+            <h2><a href="{{ producto.url }}">{{ producto.nombre }}</a></h2>
+            <div class="nova-detalles">{{ producto.color }} · Talla {{ producto.talla }}</div>
+            <div class="nova-precio">
+              {% if producto.promocion and producto.precio_promocional is not null %}
+                <del>S/ {{ producto.precio_formato }}</del>
+                <strong>S/ {{ producto.precio_promocional_formato }}</strong>
+              {% else %}
+                <strong>S/ {{ producto.precio_formato }}</strong>
+              {% endif %}
+            </div>
+            {% if producto.disponible %}
+              <span class="nova-disponible nova-stock-cat{{ producto.stock <= 3 ? ' nova-stock-cat--pocas' }}">{% if producto.stock == 1 %}¡Última unidad!{% elseif producto.stock <= 3 %}¡Últimas {{ producto.stock }} unidades!{% else %}{{ producto.stock }} disponibles{% endif %}</span>
+            {% else %}
+              <span class="nova-agotado">Agotado</span>
+            {% endif %}
+          </div>
+          {% if producto.disponible %}
+            <a class="nova-comprar" href="{{ path('nova_pedidos.agregar', {'node': producto.id}) }}">Agregar al carrito</a>
+          {% endif %}
+        </article>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p class="nova-vacio">No encontramos productos con esos filtros.</p>
+  {% endif %}
+  
+</div>

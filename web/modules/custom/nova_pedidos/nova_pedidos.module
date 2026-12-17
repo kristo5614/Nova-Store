@@ -1,0 +1,57 @@
+<?php
+
+use Drupal\commerce_price\Price;
+use Drupal\node\NodeInterface;
+
+function nova_pedidos_node_insert(NodeInterface $node): void {
+  nova_pedidos_sincronizar($node);
+}
+
+function nova_pedidos_node_update(NodeInterface $node): void {
+  nova_pedidos_sincronizar($node);
+}
+
+function nova_pedidos_sincronizar(NodeInterface $node): void {
+  if ($node->bundle() !== 'producto') {
+    return;
+  }
+
+  $gestor = \Drupal::entityTypeManager();
+  $tiendas = $gestor->getStorage('commerce_store')->loadByProperties(['name' => 'Nova Store']);
+  $tienda = reset($tiendas);
+  if (!$tienda) {
+    return;
+  }
+
+  $normal = $node->get('field_precio')->value;
+  $oferta = $node->get('field_precio_promocional')->value;
+  $precio = $node->get('field_promocion')->value && is_numeric($oferta) ? $oferta : $normal;
+  if (!is_numeric($precio) || (float) $precio <= 0) {
+    return;
+  }
+
+  $sku = 'NOVA-' . $node->id();
+  $variaciones = $gestor->getStorage('commerce_product_variation');
+  $coincidencias = $variaciones->loadByProperties(['sku' => $sku]);
+  $variacion = reset($coincidencias) ?: NULL;
+  if ($variacion === NULL) {
+    $variacion = $variaciones->create(['type' => 'default', 'sku' => $sku]);
+  }
+  $variacion->set('title', $node->label());
+  $variacion->set('status', $node->isPublished() && (int) $node->get('field_stock')->value > 0);
+  $variacion->setPrice(new Price((string) $precio, 'PEN'));
+  $variacion->save();
+
+  $producto = $variacion->getProduct();
+  if (!$producto) {
+    $producto = $gestor->getStorage('commerce_product')->create([
+      'type' => 'default',
+      'uid' => $node->getOwnerId(),
+      'stores' => [$tienda->id()],
+      'variations' => [$variacion->id()],
+    ]);
+  }
+  $producto->set('title', $node->label());
+  $producto->set('status', $node->isPublished());
+  $producto->save();
+}

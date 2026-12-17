@@ -1,0 +1,9 @@
+uuid: 1326ce04-56b8-4eee-b5e3-d66072144b13
+langcode: es
+status: true
+dependencies: {  }
+name: Categorías
+vid: categorias
+description: null
+weight: 0
+new_revision: false

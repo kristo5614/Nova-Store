@@ -1,0 +1,23 @@
+uuid: 6780d2a8-4252-4ba1-b382-b904886d23e7
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_precio
+    - node.type.producto
+id: node.producto.field_precio
+field_name: field_precio
+entity_type: node
+bundle: producto
+label: 'Precio (S/)'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: null
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: decimal

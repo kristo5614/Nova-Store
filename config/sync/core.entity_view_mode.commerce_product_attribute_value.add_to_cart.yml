@@ -1,0 +1,13 @@
+uuid: a5cfa4ed-a81b-4f1a-95c8-f0c4be36c9e3
+langcode: es
+status: true
+dependencies:
+  module:
+    - commerce_product
+_core:
+  default_config_hash: ry5RvX-mOnp2GQWzMqSYjPz-jKfP1nSo4Xo4kJCodlE
+id: commerce_product_attribute_value.add_to_cart
+label: 'Formulario de Añadir al Carrito'
+description: null
+targetEntityType: commerce_product_attribute_value
+cache: true

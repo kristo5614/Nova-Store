@@ -1,0 +1,24 @@
+uuid: 870f2b15-6ff4-42fa-9608-512023808910
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_categoria
+    - node.type.producto
+    - taxonomy.vocabulary.categorias
+id: node.producto.field_categoria
+field_name: field_categoria
+entity_type: node
+bundle: producto
+label: Categoría
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:taxonomy_term'
+  handler_settings:
+    target_bundles:
+      categorias: categorias
+field_type: entity_reference

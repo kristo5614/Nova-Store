@@ -1,0 +1,12 @@
+nova_pedidos.agregar:
+  path: '/comprar/{node}'
+  defaults:
+    _form: '\Drupal\nova_pedidos\Form\AgregarAlCarrito'
+    _title: 'Agregar al carrito'
+  requirements:
+    _permission: 'access content'
+    _entity_access: 'node.view'
+  options:
+    parameters:
+      node:
+        type: entity:node

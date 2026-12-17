@@ -1,0 +1,5 @@
+name: 'Nova Store - Chat IA'
+type: module
+description: 'Integra el asistente de n8n y Gemini en las paginas publicas de Nova Store.'
+package: 'Nova Store'
+core_version_requirement: ^11

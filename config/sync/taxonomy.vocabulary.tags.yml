@@ -1,0 +1,11 @@
+uuid: 3de8e422-8b4e-4e85-8f30-a2701a87694a
+langcode: es
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: PWTsHiwkIfp5TW-iTBc9AhBtvbYY6wrp3MopazQ-95o
+name: Etiquetas
+vid: tags
+description: 'Use tags to group content on similar topics into categories.'
+weight: 0
+new_revision: false

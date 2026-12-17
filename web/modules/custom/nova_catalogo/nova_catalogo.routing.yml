@@ -1,0 +1,14 @@
+nova_catalogo.lista:
+  path: '/catalogo'
+  defaults:
+    _controller: '\Drupal\nova_catalogo\Controller\CatalogoController::lista'
+    _title: 'Catálogo'
+  requirements:
+    _permission: 'access content'
+nova_catalogo.api:
+  path: '/api/nova/productos'
+  defaults:
+    _controller: '\Drupal\nova_catalogo\Controller\CatalogoController::api'
+  requirements:
+    _permission: 'access content'
+  methods: [GET]

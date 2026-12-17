@@ -1,0 +1,9 @@
+uuid: 1f6d5a75-2d7c-41ee-b99b-a11ad0ed9dfb
+langcode: es
+status: true
+dependencies: {  }
+id: es
+label: Español
+direction: ltr
+weight: 0
+locked: false

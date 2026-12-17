@@ -1,0 +1,64 @@
+<?php
+
+/**
+ * @file
+ * Plantilla del catálogo de Nova Store.
+ */
+
+/**
+ * Implements hook_theme().
+ */
+function nova_catalogo_theme($existing, $type, $theme, $path) {
+  return [
+    'nova_catalogo' => [
+      'variables' => [
+        'productos' => [],
+        'categorias' => [],
+        'busqueda' => '',
+        'categoria_actual' => '',
+      ],
+      'template' => 'nova-catalogo',
+    ],
+  ];
+}
+
+function nova_catalogo_imagen(string $nombre): ?string {
+  $fotos = [
+    'Tacón Elegance Negro 37' => '1.webp',
+    'Tacón Elegance Negro 38' => '1.webp',
+    'Sandalia Gala Dorada 36' => '3.webp',
+    'Sandalia Gala Dorada 37' => '3.webp',
+    'Zapato Casual Urbano Blanco 37' => '5.webp',
+    'Bota Siena Marrón 38' => '6.webp',
+    'Zapatilla Everyday Gris 39' => '7.webp',
+    'Cartera Milano Negra' => '8.webp',
+    'Cartera Mini Rosa' => '9.webp',
+    'Cartera Cruzada Beige' => '10.webp',
+    'Bolso Ejecutivo Café' => '11.webp',
+    'Monedero Clásico Negro' => '12.webp',
+    'Correa Delgada Negra' => '13.webp',
+    'Billetera Siena Beige' => '14.webp',
+    'Lentes Urbanos Negro' => '15.webp',
+  ];
+  if (!isset($fotos[$nombre])) {
+    return NULL;
+  }
+  $modulo = \Drupal::service('extension.list.module')->getPath('nova_catalogo');
+  return \Drupal::request()->getBasePath() . '/' . $modulo . '/imagenes/' . $fotos[$nombre];
+}
+
+function nova_catalogo_node_view(array &$build, \Drupal\node\NodeInterface $node, \Drupal\Core\Entity\Display\EntityViewDisplayInterface $display, $view_mode): void {
+  if ($node->bundle() !== 'producto' || !$display->getComponent('field_imagen')) {
+    return;
+  }
+  $imagen = nova_catalogo_imagen($node->label());
+  if ($imagen !== NULL) {
+    $build['field_imagen'] = [
+      '#theme' => 'image',
+      '#uri' => $imagen,
+      '#alt' => $node->label(),
+      '#attributes' => ['loading' => 'lazy'],
+      '#weight' => $display->getComponent('field_imagen')['weight'] ?? 0,
+    ];
+  }
+}

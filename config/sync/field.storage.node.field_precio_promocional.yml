@@ -1,0 +1,20 @@
+uuid: 069e9e53-fc84-4ffa-b206-ed8703a938a6
+langcode: es
+status: true
+dependencies:
+  module:
+    - node
+id: node.field_precio_promocional
+field_name: field_precio_promocional
+entity_type: node
+type: decimal
+settings:
+  precision: 10
+  scale: 2
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

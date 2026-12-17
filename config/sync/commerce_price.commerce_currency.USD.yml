@@ -1,0 +1,9 @@
+uuid: a2708672-48cc-4c5a-84cf-bcd9f5d3e6bf
+langcode: es
+status: true
+dependencies: {  }
+currencyCode: USD
+name: 'dólar estadounidense'
+numericCode: '840'
+symbol: US$
+fractionDigits: 2

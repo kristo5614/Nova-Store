@@ -1,0 +1,22 @@
+uuid: fa74d968-6165-4afe-b245-632986b8c9ba
+langcode: es
+status: true
+dependencies:
+  module:
+    - commerce_cart
+  theme:
+    - olivero
+id: olivero_cart
+theme: olivero
+region: social
+weight: 0
+provider: null
+plugin: commerce_cart
+settings:
+  id: commerce_cart
+  label: 'Carrito de compras'
+  label_display: visible
+  provider: commerce_cart
+  dropdown: true
+  show_if_empty: true
+visibility: {  }

@@ -1,0 +1,11 @@
+uuid: 7aa0ccc4-6bc0-4e0d-9cde-238974875cf8
+langcode: es
+status: true
+dependencies:
+  module:
+    - commerce_payment
+id: commerce_payment.token
+label: Token
+description: null
+targetEntityType: commerce_payment
+cache: true

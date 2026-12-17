@@ -1,0 +1,23 @@
+uuid: 010be2e4-6a7a-4ca7-b84e-72b8bed9e145
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_precio_promocional
+    - node.type.producto
+id: node.producto.field_precio_promocional
+field_name: field_precio_promocional
+entity_type: node
+bundle: producto
+label: 'Precio promocional (S/)'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: null
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: decimal

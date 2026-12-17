@@ -1,0 +1,19 @@
+uuid: 6c87ab18-ca68-4315-ba24-4654f7f072c7
+langcode: es
+status: true
+dependencies: {  }
+id: nova_pago_prueba
+label: 'Pago de prueba'
+weight: null
+plugin: manual
+configuration:
+  display_label: 'Pago de prueba'
+  mode: test
+  payment_method_types:
+    - credit_card
+  collect_billing_information: true
+  instructions:
+    value: 'Tu pedido se registró sin cobro.'
+    format: plain_text
+conditions: {  }
+conditionOperator: AND

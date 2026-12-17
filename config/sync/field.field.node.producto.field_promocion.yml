@@ -1,0 +1,21 @@
+uuid: 82b606f6-31da-4e50-95f5-35b396ab1097
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_promocion
+    - node.type.producto
+id: node.producto.field_promocion
+field_name: field_promocion
+entity_type: node
+bundle: producto
+label: 'En promoción'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  on_label: Sí
+  off_label: 'No'
+field_type: boolean
